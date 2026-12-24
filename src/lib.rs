@@ -51,8 +51,8 @@
 #![cfg_attr(target_arch = "wasm32", no_std)]
 extern crate alloc;
 use alloc::vec::Vec;
-use demos_core::{brace, MemoryModel};
-use demos_core::brace::Syntax;
+use easy_frontend_core::{brace, MemoryModel};
+use easy_frontend_core::brace::Syntax;
 use easy_lang_sdk::{easy_lang_plugin, Plugin};
 
 const SYN: Syntax = Syntax {
@@ -61,8 +61,8 @@ const SYN: Syntax = Syntax {
     class_keyword: "class",
     semicolon_optional: true,
     print_builtin: "System.out.println",
-    types: demos_core::TypeStrategy::StaticGeneric,
-    generics: demos_core::GenericsStrategy::Erasure,
+    types: easy_frontend_core::TypeStrategy::StaticGeneric,
+    generics: easy_frontend_core::GenericsStrategy::Erasure,
     memory: MemoryModel::Tracing,
     implicit_return: false,
     host_jvm: true,
@@ -79,8 +79,8 @@ impl Jamo {
     pub fn analyze(src: &str) -> alloc::string::String {
         match brace::parse(src, &SYN) {
             Ok(ast) => {
-                let a = demos_core::semantic::analyze_java_jdk(&ast);
-                demos_core::semantic::analysis_to_json_with_symbols(&a, src)
+                let a = easy_frontend_core::semantic::analyze_java_jdk(&ast);
+                easy_frontend_core::semantic::analysis_to_json_with_symbols(&a, src)
             }
             Err(e) => alloc::format!("{{\"error\":\"{}\"}}", e),
         }
@@ -93,7 +93,7 @@ impl Plugin for Jamo {
     fn lower(&self, _s: &str) -> Result<&'static str, &'static str> { Err("jamo: use lower_program") }
     fn lower_program(&self, src: &str) -> Option<Vec<u8>> {
         let ast = brace::parse(src, &SYN).ok()?;
-        demos_core::emit_program(&ast).ok().and_then(|p| p.encode().ok())
+        easy_frontend_core::emit_program(&ast).ok().and_then(|p| p.encode().ok())
     }
     fn targets(&self) -> u32 { easy_lang_sdk::TARGET_JVM }
 }

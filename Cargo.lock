@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "demos-core"
+name = "easy-lang-frontend-core"
 version = "0.1.0"
 dependencies = [
  "easy-lang-ir",
@@ -46,7 +46,7 @@ checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
 name = "jamo"
 version = "0.1.0"
 dependencies = [
- "demos-core",
+ "easy-lang-frontend-core",
  "easy-lang-ir",
  "easy-lang-sdk",
 ]
